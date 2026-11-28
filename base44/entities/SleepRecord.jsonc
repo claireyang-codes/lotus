@@ -1,0 +1,45 @@
+{
+  "name": "SleepRecord",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "The morning the sleep ended (YYYY-MM-DD)"
+    },
+    "bedtime": {
+      "type": "string",
+      "description": "Time went to sleep, HH:MM (24h)"
+    },
+    "wake_time": {
+      "type": "string",
+      "description": "Time woke up, HH:MM (24h)"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Total sleep minutes, crossing midnight when needed"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "bedtime",
+    "wake_time",
+    "duration_minutes"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

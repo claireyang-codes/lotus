@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Lychee page background, Dark Charcoal text */
+    --background: 50 33% 89%;
+    --foreground: 218 24% 23%;
+
+    /* Warm white cards */
+    --card: 48 40% 97%;
+    --card-foreground: 218 24% 23%;
+    --popover: 48 45% 98%;
+    --popover-foreground: 218 24% 23%;
+
+    /* Veranda Blue */
+    --primary: 176 30% 56%;
+    --primary-foreground: 218 24% 23%;
+
+    /* Sky Cloud */
+    --secondary: 183 14% 70%;
+    --secondary-foreground: 218 24% 23%;
+
+    --muted: 48 22% 93%;
+    --muted-foreground: 218 15% 38%;
+
+    /* Melon */
+    --accent: 1 60% 79%;
+    --accent-foreground: 218 24% 23%;
+
+    /* Cupid Pink */
+    --destructive: 346 70% 68%;
+    --destructive-foreground: 218 24% 23%;
+
+    --border: 183 14% 80%;
+    --input: 183 14% 78%;
+    --ring: 176 30% 56%;
+    --radius: 1rem;
+
+    --chart-1: 176 30% 56%;
+    --chart-2: 346 70% 68%;
+    --chart-3: 1 60% 79%;
+    --chart-4: 183 14% 70%;
+    --chart-5: 218 20% 45%;
+
+    --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --sidebar-background: 48 40% 97%;
+    --sidebar-foreground: 218 24% 23%;
+    --sidebar-primary: 176 30% 56%;
+    --sidebar-primary-foreground: 218 24% 23%;
+    --sidebar-accent: 48 22% 93%;
+    --sidebar-accent-foreground: 218 24% 23%;
+    --sidebar-border: 183 14% 80%;
+    --sidebar-ring: 176 30% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+
+  input[type="time"],
+  input[type="date"] {
+    min-height: 44px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "EnergyCheckin",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "Calendar day of the check-in (YYYY-MM-DD)"
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "pink"
+      ],
+      "description": "How much energy the person had today"
+    }
+  },
+  "required": [
+    "date",
+    "level"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "PantryItem",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "food_group": {
+      "type": "string",
+      "enum": [
+        "fruit_veg",
+        "grains",
+        "protein",
+        "dairy",
+        "fats",
+        "other"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "pink",
+        "blue",
+        "purple",
+        "gray"
+      ]
+    },
+    "quantity": {
+      "type": "string",
+      "description": "Free text, e.g. 2, 500 g, 1 bunch"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "food_group"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

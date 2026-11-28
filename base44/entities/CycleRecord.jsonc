@@ -1,0 +1,34 @@
+{
+  "name": "CycleRecord",
+  "type": "object",
+  "properties": {
+    "start_date": {
+      "type": "string",
+      "description": "First day of the period (YYYY-MM-DD)"
+    },
+    "end_date": {
+      "type": "string",
+      "description": "Last day of the period, optional (YYYY-MM-DD)"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "start_date"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

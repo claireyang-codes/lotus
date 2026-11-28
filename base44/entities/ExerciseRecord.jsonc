@@ -1,0 +1,58 @@
+{
+  "name": "ExerciseRecord",
+  "type": "object",
+  "properties": {
+    "date": {
+      "type": "string",
+      "description": "Day the movement happened (YYYY-MM-DD)"
+    },
+    "exercise_name": {
+      "type": "string"
+    },
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Cardio, strength, HIIT, mobility"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "energy_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "pink"
+      ]
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "date",
+    "exercise_name",
+    "duration_minutes"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}

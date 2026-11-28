@@ -1,0 +1,51 @@
+{
+  "name": "ExercisePreference",
+  "type": "object",
+  "properties": {
+    "styles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "location": {
+      "type": "string",
+      "enum": [
+        "indoors",
+        "outdoors",
+        "either"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray"
+      ]
+    },
+    "equipment": {
+      "type": "boolean"
+    },
+    "duration_minutes": {
+      "type": "number"
+    },
+    "enjoyed": {
+      "type": "string"
+    },
+    "disliked": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
